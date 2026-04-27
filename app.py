@@ -1,11 +1,13 @@
 
-from zoneinfo import ZoneInfo # Esta librería ya viene con Python
+
 import streamlit as st
 import json
 from datetime import datetime
 
-# Cambia tu línea actual de 'now' por esta:
-now = datetime.now(ZoneInfo("America/Argentina/Buenos_Aires")).strftime("%H:%M")
+now = (datetime.utcnow() - timedelta(hours=3)).strftime("%H:%M")
+
+# DEBUG: Mostrar la hora que ve la app (esto nos ayudará a confirmar)
+st.write(f"Debug - Hora actual en la app: {now}")
 
 #usuario-josefina
 #contraseña-1234

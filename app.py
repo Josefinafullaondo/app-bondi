@@ -35,8 +35,7 @@ loc_key = mapa_ubicaciones[location]
 st.write(f"Día seleccionado: {day_key}")
 st.write(f"Ubicación seleccionada: {loc_key}")
 
-# 3. Logic to find next buses
-now = datetime.now().strftime("%H:%M")
+
 
 
 def get_next_buses(schedule_list, current_time):

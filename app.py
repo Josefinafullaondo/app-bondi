@@ -1,16 +1,20 @@
+
+from zoneinfo import ZoneInfo # Esta librería ya viene con Python
 import streamlit as st
 import json
 from datetime import datetime
 
+# Cambia tu línea actual de 'now' por esta:
+now = datetime.now(ZoneInfo("America/Argentina/Buenos_Aires")).strftime("%H:%M")
 
 #usuario-josefina
 #contraseña-1234
 
 
 # 1. Load data
-with open('schedules.json', 'r') as f:
+# Cambia 'schedules.json' por 'horarios.json'
+with open('horarios.json', 'r') as f:
     data = json.load(f)
-
 st.title("¿Cuando sale el proximo bondi? ")
 
 # 2. User Selection
@@ -23,10 +27,7 @@ mapa_ubicaciones = {
 # Map UI selection to JSON keys
 day_key = {"Lunes a Viernes": "lunes_viernes", "Sábados": "sabados", "Domingos/Feriados": "domingos"}[day_type]
 # Crea este diccionario de traducción
-mapa_ubicaciones = {
-    "Estación": "estacion",
-    "Viplastic": "viplastic"
-}
+
 
 # Usa el mapa en lugar de .lower()
 loc_key = mapa_ubicaciones[location]

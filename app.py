@@ -13,7 +13,7 @@ now = datetime.now(ZoneInfo("America/Argentina/Buenos_Aires")).strftime("%H:%M")
 
 # 1. Load data
 # Cambia 'schedules.json' por 'horarios.json'
-with open('horarios.json', 'r') as f:
+with open('schedules.json', 'r') as f:
     data = json.load(f)
 st.title("¿Cuando sale el proximo bondi? ")
 
